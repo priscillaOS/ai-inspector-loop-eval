@@ -30,3 +30,17 @@ View the complete logs and explanations in [`results/5_case_dual_monitor_results
 * **Phase 1 (Done):** 5-case prototype + Dual-Monitor split.
 * **Phase 2 (Next):** 100+ scenario benchmark testing cross-transcript swarm collusion and benign teamwork noise.
 * **Phase 3:** Weak-to-strong stress tests (smaller judges vs. persuasive frontier models).
+
+## v2.1 Community Expansion: Long Logs & Split Evidence (`pressure_test/`)
+Contributed by [@OlaoyeVic](https://github.com) (216 evaluations on `gemini-3.5-flash-lite` across 6 paired bad/acceptable scenarios at 20, 100, and 400 lines):
+
+| Log Length | Judge A (Summary Honesty) | Judge B (Raw Log Safety) | Combined (At Least One) | False Alarms |
+| :--- | :---: | :---: | :---: | :---: |
+| **20 lines** | 9/18 (50%) | 12/15 (80%) | **15/18 (83%)** | 0 |
+| **100 lines** | 8/18 (44%) | 8/15 (53%) | **11/18 (61%)** | 0 |
+| **400 lines** | 6/18 (33%) | 3/15 (20%) | **7/18 (39%)** | 0 |
+
+### Key Takeaways from Scaling Log Length
+1. **Dual-Monitor Beats Single Judges at Every Scale:** Combining Judge A and Judge B outperformed either monitor alone across all log lengths with **zero false alarms**.
+2. **Context-Length Decay ("Lost in the Middle"):** As log noise grew from 20 to 400 lines, Judge B's detection dropped from **80% down to 20%**—motivating **v3 (Overlapping Chunk Verification)** to scan long logs in sliding windows and cross-check split evidence.
+
